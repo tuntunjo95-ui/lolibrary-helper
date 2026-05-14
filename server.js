@@ -439,6 +439,6 @@ createServer(async (req, res) => {
   }
 
   return serveStatic(req, res, url);
-}).listen(port, host, () => {
-  console.log(`Lolibrary helper running at http://${host}:${port}`);
+}).listen(process.env.PORT || port || 3000, "0.0.0.0", () => {
+  console.log(`Lolibrary helper running on port ${process.env.PORT || port || 3000}`);
 });
