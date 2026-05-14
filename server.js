@@ -114,24 +114,28 @@ function extractFilterDefinitions(html) {
 
 async function fetchLolibraryHtml(url) {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 15000);
+  const timer = setTimeout(() => controller.abort(), 15000);
 
   try {
     const response = await fetch(url, {
       signal: controller.signal,
       headers: {
-        "user-agent": "Private Lolibrary search helper; contact: local-use",
-        accept: "text/html,application/xhtml+xml",
+        "user-agent":
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+        "accept":
+          "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+        "accept-language": "en-US,en;q=0.9",
+        "referer": "https://lolibrary.org/",
       },
     });
 
-    const html = await response.text();
     if (!response.ok) {
       throw new Error(`Lolibrary returned HTTP ${response.status}`);
     }
-    return html;
+
+    return await response.text();
   } finally {
-    clearTimeout(timeout);
+    clearTimeout(timer);
   }
 }
 
