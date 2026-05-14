@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lolibrary 辅助检索</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="toolbar" aria-label="页面标题">
+        <div>
+          <p class="eyebrow">Private Search Helper</p>
+          <h1>Lolibrary 辅助检索</h1>
+        </div>
+        <p class="intro">筛选菜单来自 Lolibrary 公开搜索页，只缓存菜单，不缓存条目。</p>
+      </section>
+
+      <div class="source-layout">
+        <aside class="filters" aria-label="筛选项">
+          <div class="filters-head">
+            <h2>Filters</h2>
+            <button id="clearFilters" type="button">Clear Filters</button>
+          </div>
+          <div id="filterGrid" class="filter-grid">
+            <div class="empty compact">正在读取源站筛选项...</div>
+          </div>
+        </aside>
+
+        <section class="results-panel" aria-label="搜索和结果">
+          <form id="searchForm" class="search-card">
+            <input
+              id="query"
+              name="q"
+              type="search"
+              autocomplete="off"
+              placeholder="Type to filter items by name"
+              aria-label="搜索关键词"
+            />
+            <button type="submit">Search</button>
+          </form>
+
+          <section class="statusbar" aria-live="polite">
+            <span id="status">结果只会临时显示在此页面，不保存到本地数据库。</span>
+            <a id="sourceLink" href="https://lolibrary.org/search" target="_blank" rel="noreferrer">打开原站搜索</a>
+          </section>
+
+          <section id="results" class="grid" aria-label="搜索结果"></section>
+
+          <div class="pager">
+            <button id="prevPage" type="button" disabled>上一页</button>
+            <span id="pageLabel">第 1 页</span>
+            <button id="nextPage" type="button" disabled>下一页</button>
+          </div>
+        </section>
+      </div>
+
+      <footer>
+        本工具仅为私用辅助检索入口。结果来自 Lolibrary 的公开搜索页；本站不冒充官方、不批量镜像、不长期保存条目数据。
+      </footer>
+    </main>
+
+    <template id="resultTemplate">
+      <article class="result">
+        <a class="thumb" target="_blank" rel="noreferrer">
+          <img alt="" loading="lazy" />
+        </a>
+        <div class="body">
+          <a class="title" target="_blank" rel="noreferrer"></a>
+          <p class="alt"></p>
+          <div class="meta">
+            <span class="brand"></span>
+            <span class="category"></span>
+            <span class="item"></span>
+          </div>
+          <a class="open" target="_blank" rel="noreferrer">查看原条目</a>
+        </div>
+      </article>
+    </template>
+
+    <template id="filterTemplate">
+      <div class="filter">
+        <label class="filter-label"></label>
+        <div class="multi-select">
+          <button class="select-trigger" type="button">
+            <span>Tap to filter</span>
+            <strong>0</strong>
+          </button>
+          <div class="select-menu"></div>
+        </div>
+        <div class="match" role="group">
+          <label><input type="radio" value="OR" checked /> 任一</label>
+          <label><input type="radio" value="AND" /> 全部</label>
+          <label><input type="radio" value="NOT" /> 排除</label>
+        </div>
+      </div>
+    </template>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
